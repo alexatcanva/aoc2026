@@ -17,19 +17,17 @@ func init() {
 	input = strings.TrimSpace(input)
 }
 
-func atoi(s string) (i int) { i, _ = strconv.Atoi(s); return }
-
 func main() {
 	var (
 		f      func([]string, int) int
+		atoi   = func(s string) (i int) { i, _ = strconv.Atoi(s); return }
 		counts = map[string]int{}
 	)
+
 	for k := range strings.SplitSeq(input, "\n") {
-		if _, ok := counts[k]; !ok {
-			counts[k] = 0
-		}
 		counts[k] += 1
 	}
+
 	keys := slices.Collect(maps.Keys(counts))
 	slices.SortFunc(keys, func(a, b string) int {
 		return cmp.Compare(counts[a], counts[b])
